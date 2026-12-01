@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Task View</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="monthly-view.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 <span id="monthYearDisplay">November 2026</span></h1>
+            <p class="subtitle">See all days of the month at a glance</p>
+            <a href="index.html" class="back-btn">← Back to Daily View</a>
+        </header>
+
+        <!-- Month Selector -->
+        <div class="month-section">
+            <label for="monthSelect">Select Month:</label>
+            <input type="month" id="monthSelect">
+        </div>
+
+        <!-- Monthly Calendar Grid -->
+        <div class="calendar-card">
+            <div class="calendar-header" id="calendarHeader">
+                <!-- Day names: Sunday, Monday, etc. -->
+            </div>
+            <div class="calendar-body" id="calendarBody">
+                <!-- Week rows with day cells -->
+            </div>
+        </div>
+
+        <!-- Notes Section -->
+        <div class="notes-section">
+            <h2>📝 Notes</h2>
+            <div class="notes-lines"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item"><span class="dot complete"></span> Completed</div>
+            <div class="legend-item"><span class="dot pending"></span> Not Completed</div>
+            <div class="legend-item"><span class="dot sleep"></span> Sleep Time Set</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="monthly-view.js"></script>
+</body>
+</html>

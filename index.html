@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Daily Task Manager</h1>
+            <p class="subtitle">Track your daily habits &amp; tasks</p>
+            <button class="monthly-btn" onclick="location.href='monthly-view.html'">📅 View Monthly Calendar</button>
+        </header>
+
+        <!-- Date Selector -->
+        <div class="date-section">
+            <label for="dateSelect">Select Day:</label>
+            <input type="date" id="dateSelect">
+        </div>
+
+        <!-- Task List -->
+        <div class="task-card">
+            <h2>Today's Tasks</h2>
+            <div class="task-list" id="taskList">
+                <!-- Tasks will be rendered here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Monthly Progress Section (Per Task) -->
+        <div class="progress-card">
+            <div class="progress-header">
+                <h2>📊 Monthly Progress (Per Task)</h2>
+                <span id="monthDisplay"></span>
+            </div>
+            <div class="task-progress-list" id="taskProgressList">
+                <!-- Per-task progress bars will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-value" id="streakDays">0</div>
+                <div class="stat-label">Day Streak</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="todayCompletion">0%</div>
+                <div class="stat-label">Today's Completion</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

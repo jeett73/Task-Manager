@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Tasks</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="quick-tasks.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✅ Quick Tasks</h1>
+            <p class="subtitle">Add or remove your tasks</p>
+            <a href="index.html" class="back-btn">← Back to Daily View</a>
+        </header>
+
+        <!-- Task Form -->
+        <div class="card">
+            <h2>➕ Add a Task</h2>
+            <input type="text" id="taskInput" placeholder="Enter a task name (max 30 chars)">
+            <button class="btn-add" onclick="addTask()">Add Task</button>
+        </div>
+
+        <!-- Task List -->
+        <div class="card">
+            <h2>📋 Your Tasks</h2>
+            <p class="task-count" id="taskCount">0 tasks</p>
+            <div class="task-list" id="taskList">
+                <!-- Tasks rendered here -->
+            </div>
+        </div>
+
+        <!-- info -->
+        <div class="info-box">
+            <p>Changes are saved automatically to the server.</p>
+            <p>Fixed tasks (🔒) cannot be removed.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="quick-tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="task-manager.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Task Manager</h1>
+            <p class="subtitle">Add, edit, or remove your daily tasks</p>
+            <a href="index.html" class="back-btn">← Back to Daily View</a>
+        </header>
+
+        <!-- Add Task Form -->
+        <div class="card">
+            <h2>➕ Add New Task</h2>
+            <div class="add-form">
+                <input type="text" id="newTaskName" placeholder="Task name (e.g., Meditation)" maxlength="50">
+                <select id="newTaskType">
+                    <option value="daily">Daily Task</option>
+                    <option value="sleep">Sleep Time (PM)</option>
+                </select>
+                <button class="btn-add" onclick="addTask()">Add Task</button>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="card">
+            <h2>📋 Your Tasks</h2>
+            <p class="task-count" id="taskCount">Loading tasks...</p>
+            <div class="task-list-container" id="taskListContainer">
+                <!-- Tasks rendered here -->
+            </div>
+        </div>
+
+        <!-- Info -->
+        <div class="info-box">
+            <p><strong>ℹ️ Fixed tasks</strong> (marked with 🔒) cannot be deleted. These are your core daily habits.</p>
+            <p><strong>Custom tasks</strong> can be added or removed anytime. Changes apply to all dates.</p>
+        </div>
+    </div>
+
+    <script src="task-manager.js"></script>
+</body>
+</html>
