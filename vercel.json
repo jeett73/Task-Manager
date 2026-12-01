@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/data.js": {
+      "runtime": "nodejs20"
+    }
+  },
+  "routes": [
+    { "source": "/api/data", "destination": "/api/data.js" }
+  ]
+}
