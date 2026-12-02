@@ -1,10 +1,4 @@
-
 {
   "version": 2,
-  "routes": [
-    { "src": "/api/data", "dest": "/api/data.js" },
-    { "src": "/api/tasks", "dest": "/api/tasks.js" },
-    { "src": "/api/tasks/.*", "dest": "/api/tasks.js" },
-    { "src": "/(.*)", "dest": "/public/$1" }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
