@@ -73,7 +73,7 @@ async function getTasks() {
 // Add a new task to the tasks array (preserves all other data)
 async function addTask(newTask) {
     const database = await connect();
-    const doc = await database.collection(COLLECTION_NAME).findOne({ _id: DOC_ID });
+    let doc = await database.collection(COLLECTION_NAME).findOne({ _id: DOC_ID });
 
     if (!doc) {
         doc = { _id: DOC_ID, ...DEFAULT_DATA };
