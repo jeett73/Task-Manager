@@ -1,9 +1,8 @@
 const http = require('http');
-const fs = require('fs');
 const path = require('path');
+const { getData, saveData, getTasks, addTask, deleteTask, close } = require('./db');
 
 const PORT = 3000;
-const DATA_FILE = path.join(__dirname, 'data.json');
 const PUBLIC_DIR = __dirname;
 
 // CORS headers applied to ALL responses
@@ -13,21 +12,6 @@ const corsHeaders = {
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Allow-Credentials': 'true'
 };
-
-// Helper: read JSON data file
-function readData() {
-    try {
-        const raw = fs.readFileSync(DATA_FILE, 'utf8');
-        return JSON.parse(raw);
-    } catch (e) {
-        return {};
-    }
-}
-
-// Helper: write JSON data file
-function writeData(data) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf8');
-}
 
 // Helper: send JSON response
 function sendJson(res, status, obj) {
@@ -40,6 +24,7 @@ function sendJson(res, status, obj) {
 
 // Helper: serve static file with CORS headers
 function serveFile(res, filePath, contentType) {
+    const fs = require('fs');
     fs.readFile(filePath, (err, content) => {
         if (err) {
             if (err.code === 'ENOENT') {
@@ -85,25 +70,83 @@ const server = http.createServer((req, res) => {
         return;
     }
 
-    // API: Get all data
+    // API: Get all data (from MongoDB)
     if (pathname === '/api/data' && req.method === 'GET') {
-        sendJson(res, 200, readData());
+        (async () => {
+            try {
+                const data = await getData();
+                sendJson(res, 200, data);
+            } catch (e) {
+                sendJson(res, 500, { success: false, error: e.message });
+            }
+        })();
         return;
     }
 
-    // API: Save all data
+    // API: Save all data (to MongoDB)
     if (pathname === '/api/data' && req.method === 'POST') {
         let body = '';
         req.on('data', chunk => { body += chunk; });
-        req.on('end', () => {
+        req.on('end', async () => {
             try {
                 const data = JSON.parse(body);
-                writeData(data);
+                await saveData(data);
                 sendJson(res, 200, { success: true });
             } catch (e) {
                 sendJson(res, 400, { success: false, error: e.message });
             }
         });
+        return;
+    }
+
+    // API: GET /api/tasks — list all tasks
+    if (pathname === '/api/tasks' && req.method === 'GET') {
+        (async () => {
+            try {
+                const tasks = await getTasks();
+                sendJson(res, 200, { tasks });
+            } catch (e) {
+                sendJson(res, 500, { success: false, error: e.message });
+            }
+        })();
+        return;
+    }
+
+    // API: POST /api/tasks — add a new task
+    if (pathname === '/api/tasks' && req.method === 'POST') {
+        let body = '';
+        req.on('data', chunk => { body += chunk; });
+        req.on('end', async () => {
+            try {
+                const newTask = JSON.parse(body);
+                if (!newTask || !newTask.id || !newTask.name) {
+                    sendJson(res, 400, { success: false, error: 'Task must have id and name' });
+                    return;
+                }
+                await addTask(newTask);
+                sendJson(res, 200, { success: true });
+            } catch (e) {
+                sendJson(res, 400, { success: false, error: e.message });
+            }
+        });
+        return;
+    }
+
+    // API: DELETE /api/tasks/:id — delete a task by id
+    if (pathname.startsWith('/api/tasks/') && req.method === 'DELETE') {
+        const taskId = pathname.substring('/api/tasks/'.length);
+        if (!taskId || taskId === 'tasks') {
+            sendJson(res, 400, { success: false, error: 'Invalid task id' });
+            return;
+        }
+        (async () => {
+            try {
+                await deleteTask(taskId);
+                sendJson(res, 200, { success: true });
+            } catch (e) {
+                sendJson(res, 500, { success: false, error: e.message });
+            }
+        })();
         return;
     }
 
@@ -116,6 +159,16 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, '0.0.0.0', () => {
     console.log('Task Manager server running at http://localhost:' + PORT);
-    console.log('Data file: ' + DATA_FILE);
+    console.log('Using MongoDB for data storage (no local file / localStorage)');
     console.log('Access from other devices: http://<your-ip>:' + PORT);
+});
+
+// Graceful shutdown: close MongoDB connection
+process.on('SIGINT', async () => {
+    await close();
+    process.exit(0);
+});
+process.on('SIGTERM', async () => {
+    await close();
+    process.exit(0);
 });

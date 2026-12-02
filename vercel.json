@@ -2,9 +2,14 @@
   "functions": {
     "api/data.js": {
       "runtime": "nodejs20"
+    },
+    "api/tasks.js": {
+      "runtime": "nodejs20"
     }
   },
   "routes": [
-    { "source": "/api/data", "destination": "/api/data.js" }
+    { "source": "/api/data", "destination": "/api/data.js" },
+    { "source": "/api/tasks", "destination": "/api/tasks.js" },
+    { "source": "/api/tasks/:taskId", "destination": "/api/tasks.js" }
   ]
 }
