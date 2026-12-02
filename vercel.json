@@ -2,17 +2,9 @@
 {
   "version": 2,
   "routes": [
-    {
-      "source": "/api/data",
-      "destination": "/api/data.js"
-    },
-    {
-      "source": "/api/tasks",
-      "destination": "/api/tasks.js"
-    },
-    {
-      "source": "/api/tasks/:taskId",
-      "destination": "/api/tasks.js"
-    }
+    { "src": "/api/data", "dest": "/api/data.js" },
+    { "src": "/api/tasks", "dest": "/api/tasks.js" },
+    { "src": "/api/tasks/.*", "dest": "/api/tasks.js" },
+    { "src": "/(.*)", "dest": "/public/$1" }
   ]
 }
