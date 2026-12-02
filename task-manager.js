@@ -89,10 +89,18 @@ async function deleteTask(taskId) {
 
 async function saveAllData() {
     try {
+        // Fetch current server data first to preserve non-tasks keys
+        // (date-specific completion data from index.html / monthly-view.html)
+        const resp = await fetch('/api/data');
+        const currentData = await resp.json();
+
+        // Merge: keep all existing keys, only update the tasks array
+        const saveObj = { ...currentData, tasks: allTasks };
+
         await fetch('/api/data', {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({ tasks: allTasks })
+            body: JSON.stringify(saveObj)
         });
     } catch (e) {
         console.error('Save failed', e);

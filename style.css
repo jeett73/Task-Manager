@@ -180,6 +180,36 @@ header h1 {
     cursor: pointer;
 }
 
+/* Focus Input for "Fully Focus Work" task */
+.focus-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.focus-input-wrapper label {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.focus-input-wrapper input[type="text"] {
+    width: 150px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 0.9rem;
+    background: #fff;
+    color: #333;
+}
+
+.focus-input-wrapper input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
 .empty-state {
     text-align: center;
     color: #888;

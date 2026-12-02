@@ -38,7 +38,7 @@ function generateSleepHourOptions() {
 function renderTasks() {
     if (!dateSelect || !taskList) { return; }
     var sd = dateSelect.value;
-    var dd = tasksData[sd] || { tasks: {}, sleepTime: '' };
+    var dd = tasksData[sd] || { tasks: {}, sleepTime: '', focusInput: '' };
     taskList.innerHTML = '';
     FIXED_TASKS.forEach(function(t) {
         var ic = dd.tasks[t.id] === true;
@@ -48,11 +48,19 @@ function renderTasks() {
         if (t.hasTimeInput) {
             sh = '<div class="sleep-input-wrapper"><label for="sleepTime_' + t.id + '">Sleep Time (PM):</label><select id="sleepTime_' + t.id + '" onchange="saveSleepTime(\'' + t.id + '\',this.value)">'+generateSleepHourOptions()+'</select></div>';
         }
-        taskList.innerHTML += '<div class="task-item '+cc+'" data-task-id="'+t.id+'"><input type="checkbox" class="task-checkbox" '+ca+' onchange="toggleTask(\''+t.id+'\')"><span class="task-label">'+escapeHtml(t.name)+'</span>'+sh+'</div>';
+        var fi = '';
+        if (t.id === 'work') {
+            fi = '<div class="focus-input-wrapper"><label for="focusInput_'+t.id+'">Focus Input:</label><input type="text" id="focusInput_'+t.id+'" class="focus-input-text" placeholder="Write something..." onchange="saveFocusInput(\''+t.id+'\',this.value)"></div>';
+        }
+        taskList.innerHTML += '<div class="task-item '+cc+'" data-task-id="'+t.id+'"><input type="checkbox" class="task-checkbox" '+ca+' onchange="toggleTask(\''+t.id+'\')"><span class="task-label">'+escapeHtml(t.name)+'</span>'+sh+fi+'</div>';
     });
     if (dd.sleepTime) {
         var ss = document.getElementById('sleepTime_sleep');
         if (ss) { ss.value = dd.sleepTime; }
+    }
+    if (dd.focusInput) {
+        var fs = document.getElementById('focusInput_work');
+        if (fs) { fs.value = dd.focusInput; }
     }
     updateTodayCompletion();
 }
@@ -63,7 +71,7 @@ function toggleTask(tid) {
     var cb = document.querySelector('[data-task-id="'+tid+'"] .task-checkbox');
     if (!cb) { return; }
     var ic = cb.checked;
-    if (!tasksData[sd]) { tasksData[sd] = { tasks: {}, sleepTime: '' }; }
+    if (!tasksData[sd]) { tasksData[sd] = { tasks: {}, sleepTime: '', focusInput: '' }; }
     tasksData[sd].tasks[tid] = ic;
     saveData();
     renderTasks();
@@ -74,8 +82,16 @@ function toggleTask(tid) {
 function saveSleepTime(tid, v) {
     if (!dateSelect) { return; }
     var sd = dateSelect.value;
-    if (!tasksData[sd]) { tasksData[sd] = { tasks: {}, sleepTime: '' }; }
+    if (!tasksData[sd]) { tasksData[sd] = { tasks: {}, sleepTime: '', focusInput: '' }; }
     tasksData[sd].sleepTime = v;
+    saveData();
+}
+
+function saveFocusInput(tid, v) {
+    if (!dateSelect) { return; }
+    var sd = dateSelect.value;
+    if (!tasksData[sd]) { tasksData[sd] = { tasks: {}, sleepTime: '', focusInput: '' }; }
+    tasksData[sd].focusInput = v;
     saveData();
 }
 

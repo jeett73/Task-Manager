@@ -195,6 +195,7 @@ header h1 {
 .task-actions {
     display: flex;
     gap: 8px;
+    align-items: center;
 }
 
 .btn-delete {
